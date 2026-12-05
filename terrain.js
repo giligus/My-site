@@ -9,7 +9,7 @@
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const cycle = 12_000;
+  const cycle = 10_000;
   let visible = false;
   let frameId = null;
   let scale = 1;
@@ -24,9 +24,12 @@
       return;
     }
 
-    scale = Math.min(window.devicePixelRatio || 1, 2);
+    // Render at up to 3× on dense displays, without scaling the source past its detail.
+    const sourceScale = Math.max(1, image.naturalWidth / width);
+    scale = Math.min(window.devicePixelRatio || 1, 3, sourceScale);
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
+    context.imageSmoothingQuality = "high";
 
     // Use the same centered crop as the still image.
     sourceWidth = Math.min(image.naturalWidth, image.naturalHeight * width / height);
