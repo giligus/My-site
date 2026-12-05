@@ -14,38 +14,42 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="styles.css?v=portfolio-7">
+    <link rel="icon" href="assets/fine-grain-g.webp" type="image/webp">
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="Gil Gean, back to top">Gil Gean</a>
+      <a class="brand" href="#top" aria-label="Gil Gean, back to top">
+        <img src="assets/fine-grain-g.webp" width="42" height="42" alt="">
+        Gil Gean
+      </a>
       <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
+        <a href="#portfolio">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
       </nav>
+      <a class="button button--primary header-contact" href="#contact">
+        Get in touch <span aria-hidden="true">→</span>
+      </a>
     </header>
 
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <img
-          class="hero__image"
-          src="assets/hero-workspace.png"
-          alt="A refined desk setup with a laptop, notebook, and warm daylight."
-        >
-        <div class="hero__overlay"></div>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero__content">
-          <p class="eyebrow">VISIONARY | SECURITY-ORIENTED | PROBLEM SOLVER</p>
-          <h1 id="hero-title">Hi, I'm Gil.<br>I bring Security, operations, and practical problem solving.</h1>
+          <p class="eyebrow hero__eyebrow">Hello, I’m Gil Gean</p>
+          <h1 id="hero-title">Working at the intersection of people, technology, and <span class="hero__accent">security.</span></h1>
           <p class="hero__intro">
-            I combine security awareness, operational experience, and hands-on problem solving
-            to deliver workflows and systems that are practical, reliable, and easy to use.
+            I work in cloud security and build tools that make complex systems easier to use.
           </p>
           <div class="hero__actions" aria-label="Primary actions">
-            <a class="button button--primary" href="#portfolio">View portfolio</a>
-            <a class="button button--ghost" href="#experience">My experience</a>
+            <a class="button button--primary" href="#portfolio">See my work <span aria-hidden="true">→</span></a>
+            <a class="button button--ghost" href="#about">About me</a>
           </div>
+        </div>
+        <div class="hero__terrain" aria-hidden="true" data-terrain>
+          <img src="assets/chromatic-terrain.webp" width="1672" height="264" alt="">
+          <canvas></canvas>
         </div>
       </section>
 
@@ -320,7 +324,7 @@
             </p>
             <div class="contact__links">
               <button class="button button--primary" type="button" data-open-email>Email</button>
-              <a class="button button--ghost button--dark" href="https://www.linkedin.com/in/gil-gean-a832a16a/" target="_blank" rel="noreferrer">
+              <a class="button button--ghost" href="https://www.linkedin.com/in/gil-gean-a832a16a/" target="_blank" rel="noreferrer">
                 LinkedIn
               </a>
             </div>
@@ -357,9 +361,11 @@
     </dialog>
 
     <footer class="site-footer">
-      <span>&copy; <span data-year></span> Gil Gean - My Site</span>
+      <span>&copy; <span data-year></span> Gil Gean</span>
+      <a href="#top">Back to top ↑</a>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
+    <script src="terrain.js" defer></script>
   </body>
 </html>
