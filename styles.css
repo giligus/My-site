@@ -241,10 +241,16 @@ span.chromatic-text {
 
 .hero__intro {
   color: #393941;
-  font-size: clamp(1.08rem, 1.55vw, 1.47rem);
-  line-height: 1.5;
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  line-height: 1.35;
   margin: 26px 0 0;
-  max-width: 38ch;
+}
+
+.hero__note {
+  color: #393941;
+  font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+  line-height: 1.5;
+  margin: 10px 0 0;
 }
 
 .hero__actions,
