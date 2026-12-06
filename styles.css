@@ -113,6 +113,7 @@ button:focus-visible {
 
 .hero {
   --terrain-height: clamp(126px, 16vw, 300px);
+  background: var(--paper);
   isolation: isolate;
   min-height: calc(100svh - 81px);
   overflow: hidden;
