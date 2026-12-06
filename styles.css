@@ -83,11 +83,12 @@ button:focus-visible {
 .brand {
   align-items: center;
   display: inline-flex;
+  font-family: var(--display-font);
   font-size: clamp(1.12rem, 2.1vw, 1.75rem);
-  font-weight: 800;
+  font-weight: 500;
   gap: 9px;
   justify-self: start;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -214,10 +215,11 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-/* Give the final glyph room without loosening the headline tracking. */
+/* Extend the paint area around descenders while preserving line spacing. */
 span.chromatic-text {
   display: inline-block;
-  margin: -0.08em -0.065em;
+  margin: -0.24em -0.065em;
+  padding-block: 0.24em;
 }
 
 #contact-title {
