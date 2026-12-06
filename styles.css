@@ -33,6 +33,12 @@ a {
   color: inherit;
 }
 
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
@@ -171,8 +177,12 @@ button:focus-visible {
 
 .hero__eyebrow {
   color: #702da4;
-  letter-spacing: 0.23em;
-  margin-bottom: 28px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 20px;
 }
 
 .hero h1,
@@ -184,7 +194,6 @@ button:focus-visible {
 
 .hero h1 {
   font-size: clamp(2.6rem, 4.9vw, 5.5rem);
-  font-weight: 600;
   letter-spacing: -0.045em;
   max-width: 13.9em;
   text-wrap: balance;
@@ -528,6 +537,11 @@ button:focus-visible {
 
 .contact__links {
   margin-top: 28px;
+}
+
+.contact__links .button {
+  font-weight: 500;
+  letter-spacing: 0.01em;
 }
 
 .email-modal {
