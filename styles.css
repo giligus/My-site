@@ -18,6 +18,7 @@
 }
 
 html {
+  background: #000;
   scroll-behavior: smooth;
   scroll-padding-top: 120px;
 }
@@ -169,6 +170,18 @@ button:focus-visible {
 
 .terrain canvas.is-active {
   visibility: visible;
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .terrain:not(.has-canvas-motion) img {
+    animation: terrain-breathe 6s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+  }
+}
+
+@keyframes terrain-breathe {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.065); }
 }
 
 .eyebrow {

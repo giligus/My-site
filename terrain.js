@@ -40,7 +40,7 @@ function animateTerrain(terrain) {
   function draw(time) {
     const { width, height } = canvas;
     const phase = (time % cycle) / cycle * Math.PI * 2;
-    const strength = Math.min(7, width / scale / 150) * scale;
+    const strength = Math.max(4.5, Math.min(7, width / scale / 150)) * scale;
     const step = Math.round(5 * scale);
 
     context.fillStyle = "#fff";
@@ -64,6 +64,7 @@ function animateTerrain(terrain) {
       );
     }
 
+    terrain.classList.add("has-canvas-motion");
     canvas.classList.add("is-active");
     frameId = requestAnimationFrame(draw);
   }
