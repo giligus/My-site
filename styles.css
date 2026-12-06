@@ -181,7 +181,8 @@ button:focus-visible {
 
 .hero h1 {
   font-size: clamp(2.6rem, 4.9vw, 5.5rem);
-  font-weight: 800;
+  font-weight: 600;
+  letter-spacing: -0.045em;
   max-width: 13.9em;
   text-wrap: balance;
 }
@@ -190,6 +191,14 @@ button:focus-visible {
   background: linear-gradient(102deg, #08768b, #6330b7 37%, #ab2098 65%, #a54c00);
   background-clip: text;
   color: transparent;
+}
+
+.hero__accent--people {
+  background-image: linear-gradient(102deg, #08768b, #2853ad 64%, #6330b7);
+}
+
+.hero__accent--technology {
+  background-image: linear-gradient(102deg, #2853ad, #6330b7 50%, #ab2098);
 }
 
 .hero__intro {
