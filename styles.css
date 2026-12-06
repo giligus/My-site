@@ -177,10 +177,10 @@ button:focus-visible {
 
 .hero__eyebrow {
   color: #702da4;
-  font-family: "Instrument Serif", Georgia, serif;
-  font-size: clamp(1.5rem, 2.3vw, 2rem);
-  font-style: italic;
-  font-weight: 400;
+  font-family: "Instrument Sans", Inter, system-ui, sans-serif;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   margin: 0 0 20px;
 }
@@ -266,15 +266,47 @@ button:focus-visible {
   padding: clamp(64px, 9vw, 116px) var(--gutter);
 }
 
+.theme-dark {
+  --ink: var(--paper);
+  --muted: #ddd3c6;
+  --panel: #171717;
+  --line: #44413e;
+  --accent: #d2a8ff;
+  --link: var(--paper);
+  --label: var(--paper);
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+.section.theme-dark {
+  background: #000;
+}
+
+.theme-dark .button--primary {
+  background: var(--paper);
+  color: #151515;
+}
+
+.theme-dark .button--primary:hover {
+  background: #e8ddce;
+}
+
+.theme-dark .button--ghost {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.theme-dark .button--ghost:hover {
+  background: var(--panel);
+}
+
 .section__inner {
   margin: 0 auto;
   max-width: 1240px;
 }
 
 .intro-band {
-  background: #faf9fc;
   border-bottom: 1px solid var(--line);
-  color: var(--ink);
   padding-bottom: 40px;
   padding-top: 40px;
 }
@@ -430,14 +462,6 @@ button:focus-visible {
   margin: 0;
 }
 
-.section--split {
-  background: #fff;
-}
-
-.section--portfolio {
-  background: #faf9fc;
-}
-
 .split,
 .contact {
   display: grid;
@@ -462,8 +486,8 @@ button:focus-visible {
 }
 
 .skill-list span {
-  background: #f8f5fb;
-  border: 1px solid #eee7f3;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--link);
   font-size: 0.92rem;
@@ -519,7 +543,7 @@ button:focus-visible {
 }
 
 .contact-band {
-  background: linear-gradient(115deg, #f3fbff, #faf4ff 60%, #fff8f0);
+  border-top: 1px solid var(--line);
 }
 
 .contact {
@@ -595,7 +619,7 @@ button:focus-visible {
 }
 
 .email-form__close:hover {
-  background: rgba(17, 20, 24, 0.06);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
   color: var(--ink);
 }
 
@@ -609,6 +633,7 @@ button:focus-visible {
 
 .email-form input,
 .email-form textarea {
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -620,7 +645,7 @@ button:focus-visible {
 .email-form input:focus,
 .email-form textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(99, 48, 165, 0.15);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
   outline: 0;
 }
 
