@@ -224,10 +224,6 @@ button:focus-visible {
   padding: 0.08em 0.065em;
 }
 
-.headline-word {
-  white-space: nowrap;
-}
-
 /* Extend the paint area around descenders while preserving line spacing. */
 span.chromatic-text {
   display: inline-block;
@@ -241,14 +237,6 @@ span.chromatic-text {
 
 .theme-dark .chromatic-text {
   background-image: linear-gradient(102deg, #64dce5, #a084ff 36%, #ec7fdf 65%, #ffc98c);
-}
-
-.chromatic-text--people {
-  background-image: linear-gradient(102deg, #08768b, #2853ad 64%, #6330b7);
-}
-
-.chromatic-text--technology {
-  background-image: linear-gradient(102deg, #2853ad, #6330b7 50%, #ab2098);
 }
 
 .hero__intro {
