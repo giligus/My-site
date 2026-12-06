@@ -2,7 +2,7 @@
   color-scheme: light;
   --ink: #151515;
   --muted: #52525b;
-  --paper: #fff;
+  --paper: #faf5ec;
   --panel: #ffffff;
   --line: #e9e7ed;
   --accent: #6330a5;
@@ -57,7 +57,7 @@ button:focus-visible {
 
 .site-header {
   align-items: center;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--paper);
   border-bottom: 1px solid transparent;
   display: grid;
   gap: 16px;
@@ -113,6 +113,7 @@ button:focus-visible {
 
 .hero {
   --terrain-height: clamp(126px, 16vw, 300px);
+  isolation: isolate;
   min-height: calc(100svh - 81px);
   overflow: hidden;
   padding: clamp(48px, 6.35vw, 111px) var(--gutter) calc(var(--terrain-height) + 32px);
@@ -131,6 +132,7 @@ button:focus-visible {
   height: var(--terrain-height);
   inset-inline: 0;
   mask-image: linear-gradient(transparent, #000 12%);
+  mix-blend-mode: multiply;
   pointer-events: none;
   position: absolute;
 }
