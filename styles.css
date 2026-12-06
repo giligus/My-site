@@ -377,6 +377,36 @@ span.chromatic-text {
   font-size: clamp(2rem, 5vw, 4.2rem);
 }
 
+.method-section {
+  border-top: 1px solid var(--line);
+}
+
+.method-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.method-card {
+  background:
+    linear-gradient(90deg, #8cd2e2, #a891dc, #e6a6ce) top / 100% 2px no-repeat,
+    #fffaf3;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(23px, 4vw, 48px);
+}
+
+.method-card h2 {
+  font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+}
+
+.method-card__copy {
+  color: var(--muted);
+  font-size: 1.08rem;
+  margin: 18px 0 0;
+  max-width: 49ch;
+}
+
 .project-grid {
   display: grid;
   gap: 30px;
@@ -1012,6 +1042,7 @@ span.chromatic-text {
 
   .stats,
   .split,
+  .method-grid,
   .contact,
   .experience-item {
     grid-template-columns: 1fr;
