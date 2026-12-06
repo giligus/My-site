@@ -37,8 +37,8 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero__content">
-          <p class="hero__eyebrow">Hello, I’m Gil Gean</p>
-          <h1 id="hero-title">Working at the intersection of <span class="hero__accent hero__accent--people">people</span>, <span class="hero__accent hero__accent--technology">technology</span>, and <span class="hero__accent">security.</span></h1>
+          <p class="display-label">Hello, I’m Gil Gean</p>
+          <h1 id="hero-title">Working at the intersection of <span class="headline-word"><span class="chromatic-text chromatic-text--people">people</span>,</span> <span class="headline-word"><span class="chromatic-text chromatic-text--technology">technology</span>,</span> and <span class="chromatic-text">security.</span></h1>
           <p class="hero__intro">
             I work in cloud security and build tools that make complex systems easier to use.
           </p>
@@ -47,7 +47,7 @@
             <a class="button button--ghost" href="#about">About me</a>
           </div>
         </div>
-        <div class="hero__terrain" aria-hidden="true" data-terrain>
+        <div class="terrain hero__terrain" aria-hidden="true" data-terrain>
           <img src="assets/chromatic-terrain.webp" width="3344" height="528" alt="">
           <canvas></canvas>
         </div>
@@ -73,7 +73,7 @@
       <section class="section section--split theme-dark" id="about" aria-labelledby="about-title">
         <div class="section__inner split">
           <div class="section__heading">
-            <p class="eyebrow">About Me</p>
+            <p class="display-label">About Me</p>
             <h2 id="about-title">Security-minded, operations-tested, and focused on practical delivery.</h2>
           </div>
           <div class="about-copy">
@@ -110,7 +110,7 @@
       <section class="section" id="experience" aria-labelledby="experience-title">
         <div class="section__inner">
           <div class="section__heading">
-            <p class="eyebrow">Experience</p>
+            <p class="display-label">Experience</p>
             <h2 id="experience-title">From operations leadership to cloud security and AI-powered building.</h2>
           </div>
           <div class="experience-list">
@@ -161,7 +161,7 @@
       <section class="section section--portfolio theme-dark" id="portfolio" aria-labelledby="portfolio-title">
         <div class="section__inner">
           <div class="section__heading">
-            <p class="eyebrow">Portfolio</p>
+            <p class="display-label">Portfolio</p>
             <h2 id="portfolio-title">Selected Personal Projects</h2>
           </div>
           <div class="project-grid">
@@ -315,8 +315,8 @@
       <section class="section contact-band theme-dark" id="contact" aria-labelledby="contact-title">
         <div class="section__inner contact">
           <div>
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Let’s Connect</h2>
+            <p class="display-label">Contact</p>
+            <h2 id="contact-title" class="chromatic-text">Let’s Connect</h2>
           </div>
           <div class="contact__panel">
             <p>
@@ -363,6 +363,10 @@
     <footer class="site-footer">
       <span>&copy; <span data-year></span> Gil Gean</span>
       <a href="#top">Back to top ↑</a>
+      <div class="terrain site-footer__terrain" aria-hidden="true" data-terrain>
+        <img src="assets/chromatic-terrain.webp" width="3344" height="528" alt="">
+        <canvas></canvas>
+      </div>
     </footer>
 
     <script src="script.js" defer></script>

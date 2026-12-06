@@ -1,5 +1,4 @@
-(() => {
-  const terrain = document.querySelector("[data-terrain]");
+function animateTerrain(terrain) {
   const image = terrain.querySelector("img");
   const canvas = terrain.querySelector("canvas");
   const context = canvas.getContext("2d", { alpha: false });
@@ -99,4 +98,6 @@
   } else {
     image.addEventListener("load", start, { once: true });
   }
-})();
+}
+
+document.querySelectorAll("[data-terrain]").forEach(animateTerrain);
