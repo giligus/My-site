@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500&amp;family=Inter:wght@400..800&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500..700&amp;family=Inter:wght@400..800&amp;display=swap"
       rel="stylesheet"
     >
     <link rel="icon" href="assets/fine-grain-g.webp" type="image/webp">
@@ -166,147 +166,221 @@
           </div>
           <div class="project-grid">
             <article class="project-card">
-              <span class="project-card__tag">Threat Intelligence</span>
-              <h3>Threat Hub</h3>
-              <p>
-                A cybersecurity portal that helps users follow relevant threat
-                intelligence from focused sources and turn noisy information into
-                clearer security awareness.
-              </p>
-              <dl class="project-card__details">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>Cyber security, vendor sources, threat visibility</dd>
+              <div class="project-card__body">
+                <span class="project-card__tag">Threat Intelligence</span>
+                <h3>Threat Hub</h3>
+                <p>
+                  A cybersecurity portal that helps users follow relevant threat
+                  intelligence from focused sources and turn noisy information into
+                  clearer security awareness.
+                </p>
+                <dl class="project-card__details">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>Cyber security, vendor sources, threat visibility</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>Live project</dd>
+                  </div>
+                </dl>
+                <div class="project-portal" id="preview-threat-hub" aria-hidden="true">
+                  <div class="project-portal__viewport">
+                    <img class="project-portal__still" src="assets/threat-hub-preview.webp" width="850" height="591" alt="Threat Hub dashboard screenshot" loading="lazy">
+                    <span class="project-portal__caption">Still preview</span>
+                    <p class="project-portal__message" role="status" hidden>The live site opens in a new tab.</p>
+                  </div>
                 </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Live project</dd>
-                </div>
-              </dl>
-              <a href="https://threats-hub-production.up.railway.app/" target="_blank" rel="noreferrer">Open project</a>
-            </article>
-            <article class="project-card">
-              <span class="project-card__tag">Posts App</span>
-              <h3>Posts Hub</h3>
-              <p>
-                A simple publishing and posting interface focused on quick content
-                creation, clean presentation, and an easy flow from idea to shared post.
-              </p>
-              <dl class="project-card__details">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>Content workflow, UI clarity, GitHub Pages delivery</dd>
-                </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Live project</dd>
-                </div>
-              </dl>
-              <a href="https://giligus.github.io/PostIt/" target="_blank" rel="noreferrer">Open project</a>
-            </article>
-            <article class="project-card">
-              <span class="project-card__tag">Advisor App</span>
-              <h3>Parental Advisor</h3>
-              <p>
-                A practical advisor tool for parents, focused on turning daily behavior
-                questions into clear guidance and useful next steps.
-              </p>
-              <dl class="project-card__details">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>Parent guidance, behavior support, practical recommendations</dd>
-                </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Live project</dd>
-                </div>
-              </dl>
-              <a href="https://parental-advisor-production.up.railway.app/" target="_blank" rel="noreferrer">Open project</a>
-            </article>
-            <article class="project-card">
-              <span class="project-card__tag">Travel Agent</span>
-              <h3>Co-Travel</h3>
-              <p>
-                A private travel assistant that scans tickets, builds and plans trips,
-                helps check entry requirements, and provides relevant information for travelers.
-              </p>
-              <dl class="project-card__details">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>Ticket scanning, itinerary extraction, official travel guidance</dd>
-                </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Live project</dd>
-                </div>
-              </dl>
-              <a href="https://co-travel.gili213.chatgpt.site/" target="_blank" rel="noreferrer">Open project</a>
-            </article>
-            <article class="project-card">
-              <span class="project-card__tag">Interactive Story</span>
-              <h3>September 11 — Four Flights, One Day</h3>
-              <p>
-                A focused historical web experience presenting the four September 11 flights
-                through a clear, chronological, and respectful narrative.
-              </p>
-              <dl class="project-card__details">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>Historical timeline, storytelling, interactive presentation</dd>
-                </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Live project</dd>
-                </div>
-              </dl>
-              <a href="https://sep-11.com" target="_blank" rel="noreferrer">Open project</a>
-            </article>
-            <article class="project-card">
-              <div class="project-card__brand">
-                <span class="project-card__logo project-card__logo--kan" aria-label="Kan 11 logo">11 | כאן</span>
-                <img src="assets/kanlive-icon.png" alt="" aria-hidden="true">
               </div>
-              <span class="project-card__tag">Desktop App</span>
-              <h3>Kan 11</h3>
-              <p>
-                An independent floating live-stream window built for quickly watching
-                Kan 11 live World Cup games while keeping the desktop workflow open.
-              </p>
-              <dl class="project-card__details">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>Floating media window, live viewing, desktop utility</dd>
+              <div class="project-card__actions">
+                <button type="button" class="project-card__preview" aria-controls="preview-threat-hub" aria-expanded="false" hidden>Preview</button>
+                <a href="https://threats-hub-production.up.railway.app/" target="_blank" rel="noreferrer">Open project</a>
+              </div>
+            </article>
+            <article class="project-card" data-live-preview>
+              <div class="project-card__body">
+                <span class="project-card__tag">Posts App</span>
+                <h3>Posts Hub</h3>
+                <p>
+                  A simple publishing and posting interface focused on quick content
+                  creation, clean presentation, and an easy flow from idea to shared post.
+                </p>
+                <dl class="project-card__details">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>Content workflow, UI clarity, GitHub Pages delivery</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>Live project</dd>
+                  </div>
+                </dl>
+                <div class="project-portal" id="preview-posts-hub" aria-hidden="true">
+                  <div class="project-portal__viewport">
+                    <p class="project-portal__message" role="status">Open the project to see the live site.</p>
+                  </div>
                 </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Packaged Windows app</dd>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="project-card__preview" aria-controls="preview-posts-hub" aria-expanded="false" hidden>Preview</button>
+                <a href="https://giligus.github.io/PostIt/" target="_blank" rel="noreferrer">Open project</a>
+              </div>
+            </article>
+            <article class="project-card" data-live-preview>
+              <div class="project-card__body">
+                <span class="project-card__tag">Advisor App</span>
+                <h3>Parental Advisor</h3>
+                <p>
+                  A practical advisor tool for parents, focused on turning daily behavior
+                  questions into clear guidance and useful next steps.
+                </p>
+                <dl class="project-card__details">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>Parent guidance, behavior support, practical recommendations</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>Live project</dd>
+                  </div>
+                </dl>
+                <div class="project-portal" id="preview-parental-advisor" aria-hidden="true">
+                  <div class="project-portal__viewport">
+                    <p class="project-portal__message" role="status">Open the project to see the live site.</p>
+                  </div>
                 </div>
-              </dl>
-              <a href="downloads/KanLive.zip" download>Download app</a>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="project-card__preview" aria-controls="preview-parental-advisor" aria-expanded="false" hidden>Preview</button>
+                <a href="https://parental-advisor-production.up.railway.app/" target="_blank" rel="noreferrer">Open project</a>
+              </div>
+            </article>
+            <article class="project-card" data-live-preview>
+              <div class="project-card__body">
+                <span class="project-card__tag">Travel Agent</span>
+                <h3>Co-Travel</h3>
+                <p>
+                  A private travel assistant that scans tickets, builds and plans trips,
+                  helps check entry requirements, and provides relevant information for travelers.
+                </p>
+                <dl class="project-card__details">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>Ticket scanning, itinerary extraction, official travel guidance</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>Live project</dd>
+                  </div>
+                </dl>
+                <div class="project-portal" id="preview-co-travel" aria-hidden="true">
+                  <div class="project-portal__viewport">
+                    <p class="project-portal__message" role="status">Open the project to see the live site.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="project-card__preview" aria-controls="preview-co-travel" aria-expanded="false" hidden>Preview</button>
+                <a href="https://co-travel.gili213.chatgpt.site/" target="_blank" rel="noreferrer">Open project</a>
+              </div>
+            </article>
+            <article class="project-card" data-live-preview>
+              <div class="project-card__body">
+                <span class="project-card__tag">Interactive Story</span>
+                <h3>September 11 — Four Flights, One Day</h3>
+                <p>
+                  A focused historical web experience presenting the four September 11 flights
+                  through a clear, chronological, and respectful narrative.
+                </p>
+                <dl class="project-card__details">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>Historical timeline, storytelling, interactive presentation</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>Live project</dd>
+                  </div>
+                </dl>
+                <div class="project-portal" id="preview-four-flights" aria-hidden="true">
+                  <div class="project-portal__viewport">
+                    <p class="project-portal__message" role="status">Open the project to see the live site.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="project-card__preview" aria-controls="preview-four-flights" aria-expanded="false" hidden>Preview</button>
+                <a href="https://sep-11.com" target="_blank" rel="noreferrer">Open project</a>
+              </div>
             </article>
             <article class="project-card">
-              <div class="project-card__brand">
-                <span class="project-card__logo">
-                  <img src="assets/resource-widget-icon.png" alt="Resources Widget logo">
-                </span>
+              <div class="project-card__body">
+                <div class="project-card__brand">
+                  <span class="project-card__logo project-card__logo--kan" aria-label="Kan 11 logo">11 | כאן</span>
+                  <img src="assets/kanlive-icon.png" alt="" aria-hidden="true">
+                </div>
+                <span class="project-card__tag">Desktop App</span>
+                <h3>Kan 11</h3>
+                <p>
+                  An independent floating live-stream window built for quickly watching
+                  Kan 11 live World Cup games while keeping the desktop workflow open.
+                </p>
+                <dl class="project-card__details">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>Floating media window, live viewing, desktop utility</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>Packaged Windows app</dd>
+                  </div>
+                </dl>
+                <div class="project-portal" id="preview-kan-11" aria-hidden="true">
+                  <div class="project-portal__viewport">
+                    <img class="project-portal__icon" src="assets/kanlive-icon.png" width="64" height="64" alt="">
+                    <p class="project-portal__message" role="status">Download the desktop app to try this project.</p>
+                  </div>
+                </div>
               </div>
-              <span class="project-card__tag">Desktop Widget</span>
-              <h3>Resources Widget</h3>
-              <p>
-                A floating desktop widget for viewing live system resource usage and
-                tracking consumption without opening heavier monitoring tools.
-              </p>
-              <dl class="project-card__details">
-                <div>
-                  <dt>Focus</dt>
-                  <dd>System monitoring, resource usage, always-available view</dd>
+              <div class="project-card__actions">
+                <button type="button" class="project-card__preview" aria-controls="preview-kan-11" aria-expanded="false" hidden>Preview</button>
+                <a href="downloads/KanLive.zip" download>Download app</a>
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-card__body">
+                <div class="project-card__brand">
+                  <span class="project-card__logo">
+                    <img src="assets/resource-widget-icon.png" alt="Resources Widget logo">
+                  </span>
                 </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>Packaged Windows app</dd>
+                <span class="project-card__tag">Desktop Widget</span>
+                <h3>Resources Widget</h3>
+                <p>
+                  A floating desktop widget for viewing live system resource usage and
+                  tracking consumption without opening heavier monitoring tools.
+                </p>
+                <dl class="project-card__details">
+                  <div>
+                    <dt>Focus</dt>
+                    <dd>System monitoring, resource usage, always-available view</dd>
+                  </div>
+                  <div>
+                    <dt>Status</dt>
+                    <dd>Packaged Windows app</dd>
+                  </div>
+                </dl>
+                <div class="project-portal" id="preview-resources-widget" aria-hidden="true">
+                  <div class="project-portal__viewport">
+                    <img class="project-portal__icon" src="assets/resource-widget-icon.png" width="64" height="64" alt="">
+                    <p class="project-portal__message" role="status">Download the desktop app to try this project.</p>
+                  </div>
                 </div>
-              </dl>
-              <a href="downloads/ResourceWidget.zip" download>Download app</a>
+              </div>
+              <div class="project-card__actions">
+                <button type="button" class="project-card__preview" aria-controls="preview-resources-widget" aria-expanded="false" hidden>Preview</button>
+                <a href="downloads/ResourceWidget.zip" download>Download app</a>
+              </div>
             </article>
           </div>
         </div>
@@ -371,5 +445,6 @@
 
     <script src="script.js" defer></script>
     <script src="terrain.js" defer></script>
+    <script src="project-portals.js" defer></script>
   </body>
 </html>
