@@ -1127,3 +1127,31 @@ span.chromatic-text {
 @media(max-width:900px){.approach__steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:420px){.approach__steps{gap:10px}.approach__step{padding:15px}.approach__icon{margin-bottom:16px}.approach__step p{font-size:.88rem}}
 @media (prefers-reduced-motion:no-preference) and (hover:hover){.approach__step{transition:border-color 180ms ease,transform 180ms ease}.approach__step:hover{border-color:var(--stage);transform:translateY(-3px)}}
+
+/* Chromatic portrait and terrain-overlay footer */
+.contact-band--portrait{padding-top:clamp(52px,6vw,92px);padding-bottom:clamp(24px,4vw,56px)}
+.contact-band--portrait .contact{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.78fr) minmax(0,.84fr);gap:clamp(18px,2.6vw,44px);align-items:center;max-width:1480px}
+.contact-band--portrait .contact__panel p{max-width:34ch}
+.contact-band--portrait #contact-title{font-size:clamp(2.15rem,4.2vw,4.2rem);white-space:nowrap}
+.contact-band--portrait .contact__links{margin-top:22px}
+.decrypt{position:relative;align-self:center;justify-self:end;display:grid;justify-items:center;width:min(100%,340px);min-width:0;padding:0;border:0;outline-offset:5px;background:transparent;color:#8bb8a3;cursor:pointer;touch-action:manipulation}
+.decrypt canvas{display:block;width:100%;height:auto;aspect-ratio:1;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,#000 70%,#000c 82%,#0005 92%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,#000 70%,#000c 82%,#0005 92%,transparent 100%);}
+.site-footer--overlay{min-height:clamp(156px,16vw,300px);padding-top:24px}
+@media(max-width:1000px){.contact-band--portrait .contact{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:26px}.contact-band--portrait .contact__panel{grid-column:1;grid-row:2}.decrypt{grid-column:2;grid-row:1 / span 2;width:min(100%,320px)}}
+@media(max-width:600px){.contact-band--portrait .contact{grid-template-columns:1fr;gap:24px}.contact-band--portrait .contact__panel{grid-column:1;grid-row:auto}.decrypt{grid-column:1;grid-row:auto;justify-self:end;width:min(75vw,310px)}.contact-band--portrait #contact-title{font-size:clamp(2.2rem,9vw,3.5rem);white-space:normal}.site-footer__terrain{height:126px}}
+/* The portrait is intentionally frameless, unlike the site's CTA buttons. */
+.contact-band--portrait .decrypt,
+.contact-band--portrait .decrypt:is(:hover,:focus-visible,:active) {
+  border:0;outline:0;box-shadow:none;background:transparent;
+  border-radius:0;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;
+}
+.contact-band--portrait .decrypt:focus-visible canvas {filter:brightness(1.14);}
+/* Nudge the portrait inward without changing its proportions or column sizing. */
+@media(min-width:1001px){.contact-band--portrait .decrypt{transform:translateX(-clamp(18px,2vw,32px));}}
+@media(min-width:601px) and (max-width:1000px){.contact-band--portrait .decrypt{transform:translateX(-12px);}}
+/* Keep the footer labels over the grid instead of in a separate strip above it. */
+.site-footer.site-footer--overlay{min-height:var(--terrain-height);padding:0 var(--gutter) clamp(12px,1.4vw,24px);align-items:flex-end;align-content:flex-end}
+.site-footer--overlay .site-footer__terrain{z-index:0}
+.site-footer--overlay::after{content:"";position:absolute;inset:auto 0 0;height:58px;z-index:1;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.58));}
+.site-footer--overlay>span,.site-footer--overlay>a{position:relative;z-index:2;color:#faf5ec;text-shadow:0 1px 3px #000,0 0 8px #000;font-weight:500}
+.contact-band--portrait .decrypt[hidden]{display:none;}

@@ -22,7 +22,7 @@
       rel="stylesheet"
     >
     <link rel="icon" href="assets/fine-grain-g.webp" type="image/webp">
-    <link rel="stylesheet" href="styles.css?v=c0be5b80b8">
+    <link rel="stylesheet" href="styles.css?v=matrix-portrait-v1">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -408,7 +408,7 @@
         </div>
       </section>
 
-      <section class="section contact-band theme-dark" id="contact" aria-labelledby="contact-title">
+      <section class="section contact-band contact-band--portrait theme-dark" id="contact" aria-labelledby="contact-title">
         <div class="section__inner contact">
           <div>
             <p class="display-label">Contact</p>
@@ -425,6 +425,10 @@
               </a>
             </div>
           </div>
+          <button class="decrypt" id="decrypt" type="button" aria-label="Reveal chromatic portrait of Gil Gean" aria-pressed="false">
+            <canvas id="cipher" width="480" height="480" aria-hidden="true"></canvas>
+          </button>
+          <img id="portrait-source" src="assets/portrait-glow.webp" width="1254" height="1254" hidden alt="">
         </div>
       </section>
     </main>
@@ -456,7 +460,7 @@
       </form>
     </dialog>
 
-    <footer class="site-footer">
+    <footer class="site-footer site-footer--overlay">
       <span>&copy; <span data-year></span> Gil Gean</span>
       <a href="#top">Back to top ↑</a>
       <div class="terrain site-footer__terrain" aria-hidden="true" data-terrain>
@@ -468,5 +472,6 @@
     <script src="script.js" defer></script>
     <script src="terrain.js" defer></script>
     <script src="project-portals.js" defer></script>
+    <script src="portrait-decrypt.js?v=1" defer></script>
   </body>
 </html>
