@@ -100,31 +100,45 @@ button:focus-visible {
   width: auto;
 }
 
-.brand:is(:hover, :focus-visible) img {
-  filter:
-    drop-shadow(0 0 6px #80edff)
-    drop-shadow(0 0 14px #438fffba)
-    drop-shadow(0 0 20px #9258fbbb);
+.brand__mark {
+  flex: none;
+  isolation: isolate;
+  position: relative;
+}
+
+.brand__mark::before {
+  background: #80edff;
+  border-radius: 50%;
+  content: "";
+  filter: blur(8px) drop-shadow(0 0 14px #438fffba) drop-shadow(0 0 20px #9258fbbb);
+  inset: 5%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.brand:is(:hover, :focus-visible) .brand__mark::before {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .brand:is(:hover, :focus-visible) img {
-    animation: brand-halo 3.2s ease-in-out infinite alternate;
+  .brand__mark::before {
+    animation: brand-halo 3.2s ease-in-out infinite alternate paused;
+    transition: opacity 420ms ease-in-out;
+  }
+
+  .brand:is(:hover, :focus-visible) .brand__mark::before {
+    animation-play-state: running;
   }
 
   @keyframes brand-halo {
     50% {
-      filter:
-        drop-shadow(0 0 6px #f0acff)
-        drop-shadow(0 0 15px #db50edb8)
-        drop-shadow(0 0 22px #7358ffc2);
+      filter: blur(8px) drop-shadow(0 0 15px #db50edb8) drop-shadow(0 0 22px #7358ffc2) hue-rotate(75deg);
     }
 
     100% {
-      filter:
-        drop-shadow(0 0 6px #fff1ab)
-        drop-shadow(0 0 14px #f0a070b8)
-        drop-shadow(0 0 20px #46d4eeb5);
+      filter: blur(8px) drop-shadow(0 0 14px #f0a070b8) drop-shadow(0 0 20px #46d4eeb5) hue-rotate(215deg);
     }
   }
 }
@@ -315,7 +329,7 @@ span.chromatic-text {
 
 .button--primary {
   background: linear-gradient(155deg, #292530, var(--ink) 72%);
-  box-shadow: inset 0 1px 0 #ffffff24;
+  --button-surface-shadow: inset 0 1px 0 #ffffff24;
   color: var(--paper);
 }
 
@@ -874,10 +888,16 @@ span.chromatic-text {
   margin-top: 28px;
 }
 
-/* Use the contact halo for every button and project action. */
+/* Keep the surface shadow separate from the three fading halo layers. */
+:is(.button, button, .project-card__actions a) {
+  box-shadow: var(--button-surface-shadow, 0 0 transparent),
+    0 0 0 1px #72affe00, 0 0 16px #438fff00, 0 0 34px #2468fb00;
+}
+
 :is(.button, button, .project-card__actions a):is(:hover, :focus-visible) {
   border-color: #9bcbff;
-  box-shadow: 0 0 0 1px #72affe, 0 0 16px #438fffab, 0 0 34px #2468fb66;
+  box-shadow: var(--button-surface-shadow, 0 0 transparent),
+    0 0 0 1px #72affe, 0 0 16px #438fffab, 0 0 34px #2468fb66;
 }
 
 :is(.button, button, .project-card__actions a):focus-visible {
@@ -886,7 +906,7 @@ span.chromatic-text {
 
 @media (prefers-reduced-motion: no-preference) {
   :is(.button, button, .project-card__actions a) {
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    transition: border-color 320ms ease-in-out, box-shadow 320ms ease-in-out;
   }
 }
 
