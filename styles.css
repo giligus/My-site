@@ -153,8 +153,6 @@ button:focus-visible {
   align-items: center;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 999px;
-  box-shadow: 0 0 0 1px #72affe00, 0 0 16px #438fff00, 0 0 34px #2468fb00;
   color: var(--ink);
   display: inline-flex;
   font-size: 0.96rem;
@@ -164,29 +162,33 @@ button:focus-visible {
   min-height: 40px;
   padding: 10px clamp(12px, 3vw, 22px);
   text-decoration: none;
+  text-shadow: 0 0 8px #438fff00;
   -webkit-tap-highlight-color: transparent;
   white-space: nowrap;
 }
 
-/* Transparent navigation selector: same blue halo, unchanged text color. */
+/* Blue text with a restrained glow. No surrounding pill or box halo. */
 .site-nav a:is(:hover, :focus-visible, [aria-current="location"]) {
-  background: transparent;
-  border-color: #9bcbff;
-  box-shadow: 0 0 0 1px #72affe, 0 0 16px #438fffab, 0 0 34px #2468fb66;
-  color: var(--ink);
-  outline: none;
+  color: #438fff;
+  text-shadow: 0 0 7px #438fff65, 0 0 15px #438fff25;
+}
+
+.site-nav a:focus-visible {
+  outline: 1px solid #438fff;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .site-nav:has(a:hover) a[aria-current="location"]:not(:hover):not(:focus-visible) {
-    border-color: transparent;
-    box-shadow: none;
+    color: var(--ink);
+    text-shadow: none;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .site-nav a {
-    transition: border-color 320ms ease-in-out, box-shadow 320ms ease-in-out;
+    transition: color 320ms ease-in-out, text-shadow 320ms ease-in-out;
   }
 }
 
