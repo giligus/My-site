@@ -74,16 +74,25 @@ function makeTerrainWebGL(canvas, image) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-  const texture = gl.createTexture();
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-  gl.generateMipmap(gl.TEXTURE_2D);
-  if (gl.getError() !== gl.NO_ERROR) return null;
+  let texture = null;
+  function uploadTexture() {
+    if (texture) return true;
+    texture = gl.createTexture();
+    if (!texture) return false;
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    if (gl.getError() === gl.NO_ERROR) return true;
+    gl.deleteTexture(texture);
+    texture = null;
+    return false;
+  }
+  if (!uploadTexture()) return null;
 
   const uniform = name => gl.getUniformLocation(program, name);
   const cropUniform = uniform("u_crop");
@@ -101,11 +110,15 @@ function makeTerrainWebGL(canvas, image) {
     maxWidth: limits[0],
     maxHeight: limits[1],
     draw(phase, rise) {
-      if (gl.isContextLost()) return false;
+      if (gl.isContextLost() || !uploadTexture()) return false;
       gl.uniform1f(phaseUniform, phase);
       gl.uniform1f(riseUniform, rise);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       return true;
+    },
+    suspend() {
+      if (texture) gl.deleteTexture(texture);
+      texture = null;
     }
   };
 }
@@ -145,34 +158,54 @@ function makeTerrain2D(canvas, image) {
   };
 }
 
+const TERRAIN_MAX_PIXELS = 3_500_000;
+const TERRAIN_IDLE_RELEASE_MS = 10_000;
+const TERRAIN_FRAME_INTERVAL = 1000 / 30;
+const TERRAIN_CONTEXT_OPTIONS = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "low-power" };
+
+function terrainScale(width, height) {
+  return Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(TERRAIN_MAX_PIXELS / (width * height)));
+}
+
 function animateTerrain(terrain) {
   const image = terrain.querySelector("img");
   const fallbackCanvas = terrain.querySelector("canvas");
   if (!image || !fallbackCanvas || !("IntersectionObserver" in window) || !("ResizeObserver" in window)) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const cycle = 10_000;
+  const originalSrc = image.getAttribute("src");
+  const hdSrc = image.getAttribute("data-hd-src");
+  const hdWidth = Number(image.getAttribute("data-hd-width")) || 5016;
   let canvas = fallbackCanvas;
+  let candidate = null;
   let renderer = null;
   let visible = false;
   let frameId = null;
+  let idleTimer = null;
   let cssWidth = 0;
   let cssHeight = 0;
-  let scale = 1;
+  let lastPaint = -Infinity;
+  let triedHD = false;
+  let upgrading = false;
+  let needsResize = true;
 
   function resize() {
+    needsResize = true;
+    if (!renderer || !visible || document.hidden) return;
     const { width, height } = terrain.getBoundingClientRect();
-    if (!renderer || !width || !height) return;
+    if (!width || !height) return;
+    const scale = Math.min(terrainScale(width, height), renderer.maxWidth / width, renderer.maxHeight / height);
+    const nextWidth = Math.max(1, Math.round(width * scale));
+    const nextHeight = Math.max(1, Math.round(height * scale));
+    if (canvas.width !== nextWidth) canvas.width = nextWidth;
+    if (canvas.height !== nextHeight) canvas.height = nextHeight;
     cssWidth = width;
     cssHeight = height;
-    // Match the physical display grid, capped to control GPU and memory cost.
-    // The source texture remains unchanged; this avoids extra canvas upscaling.
-    scale = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(6_000_000 / (width * height)), renderer.maxWidth / width, renderer.maxHeight / height);
-    canvas.width = Math.max(1, Math.round(width * scale));
-    canvas.height = Math.max(1, Math.round(height * scale));
     const sourceWidth = Math.min(image.naturalWidth, image.naturalHeight * width / height);
     const sourceHeight = Math.min(image.naturalHeight, image.naturalWidth * height / width);
     renderer.resize({ left: (image.naturalWidth - sourceWidth) / 2, top: image.naturalHeight - sourceHeight, width: sourceWidth, height: sourceHeight }, scale);
-    if (visible && !document.hidden && reducedMotion.matches) paint(0, true);
+    needsResize = false;
+    if (reducedMotion.matches) paint(0, true);
   }
 
   function paint(time, still) {
@@ -187,8 +220,13 @@ function animateTerrain(terrain) {
 
   function draw(time) {
     frameId = null;
-    if (!visible || document.hidden || reducedMotion.matches) return;
-    paint(time, false);
+    if (!renderer || !visible || document.hidden || reducedMotion.matches) return;
+    if (needsResize) resize();
+    // The slow ten-second wave needs only 30 rendered frames per second.
+    if (time - lastPaint >= TERRAIN_FRAME_INTERVAL - 0.75) {
+      paint(time, false);
+      lastPaint = time;
+    }
     frameId = requestAnimationFrame(draw);
   }
 
@@ -201,22 +239,52 @@ function animateTerrain(terrain) {
     stop();
     if (!visible || document.hidden) {
       canvas.classList.remove("is-active");
+      if (renderer && idleTimer === null) {
+        idleTimer = setTimeout(() => {
+          idleTimer = null;
+          if (visible && !document.hidden) return;
+          // Retain the lightweight decoded image/cache, not the GPU mipmap
+          // allocation or a full-size drawing buffer for an inactive section.
+          renderer?.suspend?.();
+          canvas.width = 1;
+          canvas.height = 1;
+          needsResize = true;
+        }, TERRAIN_IDLE_RELEASE_MS);
+      }
       return;
     }
-    if (reducedMotion.matches) {
-      paint(0, true);
-      return;
-    }
+    if (idleTimer !== null) { clearTimeout(idleTimer); idleTimer = null; }
+    if (!renderer) { initialize(); return; }
+    if (needsResize) resize();
+    if (reducedMotion.matches) { paint(0, true); return; }
+    lastPaint = -Infinity;
     frameId = requestAnimationFrame(draw);
   }
 
-  function start() {
-    if (!image.naturalWidth) return;
-    // A separate candidate canvas guarantees that a failed WebGL attempt
-    // leaves the original Canvas 2D fallback available.
-    const candidate = document.createElement("canvas");
-    candidate.className = fallbackCanvas.className;
-    candidate.setAttribute("aria-hidden", "true");
+  function initialize() {
+    if (renderer || upgrading || !visible || document.hidden || !image.complete || !image.naturalWidth) return;
+    const { width, height } = terrain.getBoundingClientRect();
+    if (!width || !height) return;
+    // Set up the GPU path only when the section is actually on screen.
+    if (!candidate) {
+      candidate = document.createElement("canvas");
+      candidate.className = fallbackCanvas.className;
+      candidate.setAttribute("aria-hidden", "true");
+    }
+    // Object-cover can use a wider equivalent image than the viewport.
+    const needed = Math.max(width, height * image.naturalWidth / image.naturalHeight) * terrainScale(width, height);
+    if (!triedHD && hdSrc && hdWidth > image.naturalWidth && needed > image.naturalWidth * 0.97 && width >= 900) {
+      triedHD = true;
+      // Do not send a large image to a GPU that cannot upload the texture.
+      let gl = null;
+      try { gl = candidate.getContext("webgl2", TERRAIN_CONTEXT_OPTIONS); } catch (_) {}
+      if (gl && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= hdWidth) {
+        upgrading = true;
+        image.src = hdSrc;
+        return;
+      }
+    }
+    // Use the original compatible 2D canvas if the separate WebGL canvas fails.
     try { renderer = makeTerrainWebGL(candidate, image); } catch (_) { renderer = null; }
     if (renderer) {
       canvas = candidate;
@@ -226,24 +294,29 @@ function animateTerrain(terrain) {
         canvas.replaceWith(fallbackCanvas);
         canvas = fallbackCanvas;
         renderer = makeTerrain2D(canvas, image);
-        resize();
+        needsResize = true;
         syncAnimation();
       }, { once: true });
     } else renderer = makeTerrain2D(canvas, image);
     if (!renderer) return;
-    resize();
-    new ResizeObserver(resize).observe(terrain);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncAnimation();
-    }).observe(terrain);
-    reducedMotion.addEventListener("change", syncAnimation);
-    document.addEventListener("visibilitychange", syncAnimation);
-    window.addEventListener("resize", resize, { passive: true });
+    needsResize = true;
+    syncAnimation();
   }
 
-  if (image.complete) start();
-  else image.addEventListener("load", start, { once: true });
+  image.addEventListener("load", () => { upgrading = false; if (visible) initialize(); });
+  image.addEventListener("error", () => {
+    if (!upgrading) return;
+    upgrading = false;
+    image.src = originalSrc;
+  });
+  new ResizeObserver(resize).observe(terrain);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncAnimation();
+  }).observe(terrain);
+  reducedMotion.addEventListener("change", syncAnimation);
+  document.addEventListener("visibilitychange", syncAnimation);
+  window.addEventListener("resize", resize, { passive: true });
 }
 
 document.querySelectorAll("[data-terrain]").forEach(animateTerrain);
