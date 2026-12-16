@@ -145,17 +145,54 @@ button:focus-visible {
 
 .site-nav {
   display: flex;
-  gap: clamp(14px, 3vw, 50px);
+  align-items: center;
+  gap: clamp(4px, 2vw, 26px);
 }
 
 .site-nav a {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px #72affe00, 0 0 16px #438fff00, 0 0 34px #2468fb00;
+  color: var(--ink);
+  display: inline-flex;
   font-size: 0.96rem;
   font-weight: 600;
+  justify-content: center;
+  line-height: 1.2;
+  min-height: 40px;
+  padding: 10px clamp(12px, 3vw, 22px);
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
 }
 
-.site-nav a:hover {
-  color: var(--accent);
+/* Transparent navigation selector: same blue halo, unchanged text color. */
+.site-nav a:is(:hover, :focus-visible, [aria-current="location"]) {
+  background: transparent;
+  border-color: #9bcbff;
+  box-shadow: 0 0 0 1px #72affe, 0 0 16px #438fffab, 0 0 34px #2468fb66;
+  color: var(--ink);
+  outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav:has(a:hover) a[aria-current="location"]:not(:hover):not(:focus-visible) {
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-nav a {
+    transition: border-color 320ms ease-in-out, box-shadow 320ms ease-in-out;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .site-nav { gap: 4px; }
+  .site-nav a { padding-inline: 10px; }
 }
 
 .header-contact {
@@ -1045,7 +1082,7 @@ span.chromatic-text {
   }
 
   .site-nav {
-    gap: 22px;
+    gap: clamp(4px, 2vw, 12px);
     grid-row: 2;
     grid-column: 1 / -1;
   }
@@ -1055,6 +1092,7 @@ span.chromatic-text {
     display: inline-flex;
     font-size: 0.88rem;
     min-height: 36px;
+    padding: 8px clamp(9px, 3vw, 14px);
   }
 
   .header-contact {

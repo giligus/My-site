@@ -71,3 +71,17 @@ if (emailForm) {
     emailForm.reset();
   });
 }
+// Preserve links and highlight only the navigation item matching the current hash.
+const navLinks = Array.from(document.querySelectorAll(".site-nav a[href^='#']"));
+const syncNavSelection = () => {
+  const current = window.location.hash;
+  navLinks.forEach((link) => {
+    if (link.getAttribute("href") === current) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+};
+syncNavSelection();
+window.addEventListener("hashchange", syncNavSelection);
