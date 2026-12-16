@@ -100,6 +100,35 @@ button:focus-visible {
   width: auto;
 }
 
+.brand:is(:hover, :focus-visible) img {
+  filter:
+    drop-shadow(0 0 6px #80edff)
+    drop-shadow(0 0 14px #438fffba)
+    drop-shadow(0 0 20px #9258fbbb);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand:is(:hover, :focus-visible) img {
+    animation: brand-halo 3.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes brand-halo {
+    50% {
+      filter:
+        drop-shadow(0 0 6px #f0acff)
+        drop-shadow(0 0 15px #db50edb8)
+        drop-shadow(0 0 22px #7358ffc2);
+    }
+
+    100% {
+      filter:
+        drop-shadow(0 0 6px #fff1ab)
+        drop-shadow(0 0 14px #f0a070b8)
+        drop-shadow(0 0 20px #46d4eeb5);
+    }
+  }
+}
+
 .site-nav {
   display: flex;
   gap: clamp(14px, 3vw, 50px);
@@ -704,6 +733,7 @@ span.chromatic-text {
 }
 
 .project-card a {
+  border-radius: 4px;
   color: var(--link);
   font-weight: 700;
   text-decoration: none;
@@ -844,18 +874,18 @@ span.chromatic-text {
   margin-top: 28px;
 }
 
-.contact__links .button:hover,
-.contact__links .button:focus-visible {
+/* Use the contact halo for every button and project action. */
+:is(.button, button, .project-card__actions a):is(:hover, :focus-visible) {
   border-color: #9bcbff;
   box-shadow: 0 0 0 1px #72affe, 0 0 16px #438fffab, 0 0 34px #2468fb66;
 }
 
-.contact__links .button:focus-visible {
+:is(.button, button, .project-card__actions a):focus-visible {
   outline-color: #9bcbff;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .contact__links .button {
+  :is(.button, button, .project-card__actions a) {
     transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 }
